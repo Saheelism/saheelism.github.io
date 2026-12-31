@@ -1,7 +1,7 @@
-// All content of the page. Every text is [English, German]. A project with live: false is not shown.
+// All content of the page. `at` is the place on the map, in metres from 48.14 N, 11.56 E. Every text is [English, German]. A project with live: false is not shown.
 const PROJECTS = [
   {
-    id: 'site', live: true, name: ['Site mobility check', 'Mobilitätscheck fürs Grundstück'], field: ['Traffic from new buildings', 'Verkehr durch Neubauten'],
+    id: 'site', live: true, at: [-4123, -739], short: ['Site mobility check', 'Mobilitätscheck'], side: 'below', name: ['Site mobility check', 'Mobilitätscheck fürs Grundstück'], field: ['Traffic from new buildings', 'Verkehr durch Neubauten'],
     finding: ['A first traffic estimate for any building plot in Munich', 'Eine erste Verkehrsschätzung für jedes Baugrundstück in München'],
     text: ['Place a building on the map and see its trips by mode, the vehicles in the busiest hour, the public transport nearby and the parking spaces the city asks for. The cautious vehicle number is within 17% of published traffic reports for five housing areas.',
       'Gebäude auf die Karte setzen und sehen: Wege nach Verkehrsmittel, Kfz in der Spitzenstunde, ÖPNV in der Nähe und die Stellplätze, die die Stadt verlangt. Der vorsichtige Kfz-Wert liegt höchstens 17 % neben veröffentlichten Verkehrsgutachten für fünf Wohngebiete.'],
@@ -14,7 +14,7 @@ const PROJECTS = [
     img: ['img/site-en.webp', 'img/site-de.webp'], alt: ['Screen of the tool: vehicles leaving and arriving in the morning and evening', 'Ansicht des Werkzeugs: ein- und ausfahrende Kfz morgens und abends'], color: '#143d35',
   },
   {
-    id: 'connections', live: true, name: ['Will I make it?', 'Schaff ich das?'], field: ['Train connections in Germany', 'Zuganschlüsse in Deutschland'],
+    id: 'connections', live: true, at: [0, 22], short: ['Will I make it?', 'Schaff ich das?'], side: 'right', name: ['Will I make it?', 'Schaff ich das?'], field: ['Train connections in Germany', 'Zuganschlüsse in Deutschland'],
     finding: ['Three more minutes would save 18% of missed train connections', 'Drei Minuten mehr würden 18 % der verpassten Anschlüsse retten'],
     text: ['Travellers see their chance of catching the next train, based on a year of Deutsche Bahn records. Planners see about 19,000 regular connections line by line, and what one to five more minutes would change.',
       'Reisende sehen, wie wahrscheinlich sie den nächsten Zug erreichen, berechnet aus einem Jahr Daten der Deutschen Bahn. Für die Planung gibt es rund 19.000 regelmäßige Anschlüsse, Linie für Linie, und was eine bis fünf Minuten mehr ändern würden.'],
@@ -27,7 +27,7 @@ const PROJECTS = [
     img: ['img/planner-en.webp', 'img/planner-de.webp'], alt: ['Screen of the tool: share of failed changes with zero to five extra minutes', 'Ansicht des Werkzeugs: Anteil gescheiterter Umstiege mit null bis fünf Zusatzminuten'], color: '#1c2f78',
   },
   {
-    id: 'u5', live: true, name: ['Who gains from the U5 to Pasing?', 'Wem nützt die U5 nach Pasing?'], field: ['Underground extension study', 'Studie zur U-Bahn-Verlängerung'],
+    id: 'u5', live: true, at: [-7270, 1001], short: ['U5 to Pasing', 'U5 nach Pasing'], side: 'above', name: ['Who gains from the U5 to Pasing?', 'Wem nützt die U5 nach Pasing?'], field: ['Underground extension study', 'Studie zur U-Bahn-Verlängerung'],
     finding: ['The U5 to Pasing helps most when the S-Bahn trunk line is closed', 'Die U5 nach Pasing hilft am meisten, wenn die Stammstrecke gesperrt ist'],
     text: ['A model of door-to-door travel times across Munich, with and without the extension. When the trunk line is closed, the U5 saves 3.6 times as much travel time as on a normal day. The study also compares the value of the saved time with the cost.',
       'Ein Modell der Reisezeiten von Tür zu Tür in ganz München, mit und ohne Verlängerung. Bei gesperrter Stammstrecke spart die U5 3,6-mal so viel Fahrzeit wie an einem normalen Tag. Die Studie vergleicht auch den Wert der gesparten Zeit mit den Kosten.'],
@@ -40,7 +40,7 @@ const PROJECTS = [
     img: ['img/u5-en.webp', 'img/u5-de.webp'], alt: ['Map of Munich: areas that reach more people with the U5 during a closure', 'Karte von München: Gebiete, die bei einer Sperrung mit der U5 mehr Menschen erreichen'], color: '#8a5400',
   },
   {
-    id: 'treffly', live: true, name: ['Treffly', 'Treffly'], field: ['Fair meeting places', 'Faire Treffpunkte'],
+    id: 'treffly', live: true, at: [1966, 2413], short: ['Treffly', 'Treffly'], side: 'above', name: ['Treffly', 'Treffly'], field: ['Fair meeting places', 'Faire Treffpunkte'],
     finding: ['Where to meet in Munich so that everyone has a similar trip', 'Wo man sich in München trifft, damit alle ähnlich lange fahren'],
     text: ['Enter where everyone starts, and Treffly finds the stations that are fair for the whole group. It shows the route for each person and places to go nearby. It can be installed as an app and works offline.',
       'Startpunkte eingeben, und Treffly findet die Haltestellen, die für die ganze Gruppe fair sind. Es zeigt die Route für jede Person und Orte in der Nähe. Es lässt sich als App installieren und funktioniert offline.'],
@@ -58,3 +58,8 @@ const ROLES = {
   transit: { label: ['Rail and public transport', 'Bahn und ÖPNV'], order: ['connections', 'u5', 'treffly', 'site'] },
   data: { label: ['Data and software', 'Daten und Software'], order: ['connections', 'site', 'u5', 'treffly'] },
 };
+const STUDIES = [
+  { years: ['2021 to 2024', '2021 bis 2024'], what: ['B.Sc. Transportation Technology', 'B.Sc. Transportation Technology'], where: ['Gati Shakti Vishwavidyalaya, India', 'Gati Shakti Vishwavidyalaya, Indien'], text: ['How transport works: vehicles, tracks and operation.', 'Wie Verkehr funktioniert: Fahrzeuge, Strecken und Betrieb.'], see: 'connections' },
+  { years: ['2024 to 2025', '2024 bis 2025'], what: ['Postgraduate Diploma in Urban Planning and Development', 'Postgraduate Diploma in Urban Planning and Development'], where: ['Indira Gandhi National Open University, India', 'Indira Gandhi National Open University, Indien'], text: ['Why people travel: homes, jobs and land use.', 'Warum Menschen unterwegs sind: Wohnen, Arbeiten und Flächennutzung.'], see: 'site' },
+  { years: ['Since October 2025', 'Seit Oktober 2025'], what: ['M.Sc. Transportation Systems', 'M.Sc. Transportation Systems'], where: ['Technical University of Munich', 'Technische Universität München'], text: ['How it all fits together: networks, demand and models.', 'Wie alles zusammenhängt: Netze, Nachfrage und Modelle.'], see: 'u5' },
+];

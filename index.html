@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saheel Khirodkar: transport projects</title>
 <meta name="description" content="Transport planning projects by Saheel Khirodkar, M.Sc. Transportation Systems at TU Munich: traffic from new buildings, missed train connections, the U5 extension and fair meeting places.">
-<meta name="theme-color" content="#0a4c9c">
+<meta name="theme-color" content="#0b3f8c">
 <meta property="og:title" content="Saheel Khirodkar: transport projects">
 <meta property="og:description" content="Four projects that answer questions in transport planning with open data. English and German.">
 <meta property="og:type" content="website">
@@ -20,11 +20,14 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="wrap top">
-  <a href="https://github.com/Saheelism">GitHub</a><button type="button" id="lang" lang="de">Deutsch</button>
+<canvas id="map" aria-hidden="true"></canvas>
+<header class="top"><a class="home" href="#start">Saheel Khirodkar</a><span></span>
+  <button type="button" id="pause" aria-pressed="false"></button><a href="https://github.com/Saheelism">GitHub</a><button type="button" id="lang" lang="de">Deutsch</button>
 </header>
+<nav id="pins"></nav>
+<nav id="rail" class="rail"></nav>
 <main id="main">
-  <noscript class="wrap">
+  <noscript>
     <h1>Saheel Khirodkar</h1>
     <p>M.Sc. Transportation Systems, Technical University of Munich</p>
     <ul>
@@ -35,8 +38,9 @@
     </ul>
   </noscript>
 </main>
-<footer class="wrap" id="foot"></footer>
 <script src="projects.js"></script>
+<script src="engine.js"></script>
+<script src="map.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
